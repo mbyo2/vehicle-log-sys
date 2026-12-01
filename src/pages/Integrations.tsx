@@ -52,18 +52,18 @@ export function Integrations() {
       </Card>
 
       {selectedVehicleId && (
-        <Tabs defaultValue="gps" className="space-y-4">
-          <TabsList className="grid grid-cols-3 w-full md:w-auto">
-            <TabsTrigger value="gps" className="flex items-center space-x-2">
-              <Navigation className="h-4 w-4" />
+        <Tabs defaultValue="gps" className="min-w-0 space-y-4">
+          <TabsList className="grid h-auto w-full grid-cols-3 md:w-auto">
+            <TabsTrigger value="gps" className="flex min-w-0 flex-col items-center gap-1 whitespace-normal px-1 py-2 text-xs sm:flex-row sm:gap-2 sm:px-3 sm:text-sm">
+              <Navigation className="h-4 w-4 shrink-0" />
               <span>GPS Tracking</span>
             </TabsTrigger>
-            <TabsTrigger value="fuel" className="flex items-center space-x-2">
-              <CreditCard className="h-4 w-4" />
+            <TabsTrigger value="fuel" className="flex min-w-0 flex-col items-center gap-1 whitespace-normal px-1 py-2 text-xs sm:flex-row sm:gap-2 sm:px-3 sm:text-sm">
+              <CreditCard className="h-4 w-4 shrink-0" />
               <span>Fuel Card</span>
             </TabsTrigger>
-            <TabsTrigger value="maintenance" className="flex items-center space-x-2">
-              <Wrench className="h-4 w-4" />
+            <TabsTrigger value="maintenance" className="flex min-w-0 flex-col items-center gap-1 whitespace-normal px-1 py-2 text-xs sm:flex-row sm:gap-2 sm:px-3 sm:text-sm">
+              <Wrench className="h-4 w-4 shrink-0" />
               <span>Maintenance</span>
             </TabsTrigger>
           </TabsList>
@@ -74,7 +74,7 @@ export function Integrations() {
             </div>
           </TabsContent>
           
-          <TabsContent value="fuel" className="space-y-4">
+          <TabsContent value="fuel" className="min-w-0 space-y-4">
             <FuelCardIntegration vehicleId={selectedVehicleId} />
           </TabsContent>
           

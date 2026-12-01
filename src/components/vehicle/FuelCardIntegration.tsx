@@ -90,13 +90,13 @@ export const FuelCardIntegration = ({ vehicleId }: { vehicleId?: string }) => {
   };
 
   return (
-    <Card>
-      <CardHeader>
-        <CardTitle>Fuel Card Integration</CardTitle>
+    <Card className="w-full min-w-0">
+      <CardHeader className="p-4 sm:p-6">
+        <CardTitle className="break-words text-xl leading-snug tracking-normal sm:text-2xl">Fuel Card Integration</CardTitle>
       </CardHeader>
-      <CardContent>
+      <CardContent className="min-w-0 p-4 pt-0 sm:p-6 sm:pt-0">
         {error && (
-          <Alert variant="destructive" className="mb-4">
+          <Alert variant="destructive" className="mb-4 min-w-0 break-words">
             <AlertCircle className="h-4 w-4" />
             <AlertTitle>Error</AlertTitle>
             <AlertDescription>{error}</AlertDescription>
@@ -104,8 +104,8 @@ export const FuelCardIntegration = ({ vehicleId }: { vehicleId?: string }) => {
         )}
         
         {isConnected ? (
-          <div className="space-y-4">
-            <Alert className="bg-primary/10 border-primary/20">
+          <div className="min-w-0 space-y-4">
+            <Alert className="min-w-0 break-words bg-primary/10 border-primary/20">
               <CheckCircle2 className="h-4 w-4 text-primary" />
               <AlertTitle>Details saved</AlertTitle>
               <AlertDescription>
@@ -113,16 +113,17 @@ export const FuelCardIntegration = ({ vehicleId }: { vehicleId?: string }) => {
               </AlertDescription>
             </Alert>
             
-            <Button onClick={syncFuelTransactions} disabled={isConnecting}>
+            <Button className="h-auto min-h-11 w-full whitespace-normal sm:w-auto" onClick={syncFuelTransactions} disabled={isConnecting}>
               {isConnecting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Sync Transactions
             </Button>
           </div>
         ) : (
-          <div className="space-y-4">
-            <div className="space-y-2">
+          <div className="min-w-0 space-y-4">
+            <div className="min-w-0 space-y-2">
               <Label htmlFor="cardNumber">Fuel Card Number</Label>
               <Input
+                className="h-11 min-w-0 text-base sm:text-sm"
                 id="cardNumber"
                 placeholder="Enter fuel card number"
                 value={cardNumber}
@@ -130,7 +131,7 @@ export const FuelCardIntegration = ({ vehicleId }: { vehicleId?: string }) => {
               />
             </div>
             
-            <Button onClick={connectFuelCard} disabled={isConnecting || !cardNumber}>
+            <Button className="h-auto min-h-11 w-full whitespace-normal sm:w-auto" onClick={connectFuelCard} disabled={isConnecting || !cardNumber}>
               {isConnecting && <Loader2 className="mr-2 h-4 w-4 animate-spin" />}
               Save Card Details
             </Button>
